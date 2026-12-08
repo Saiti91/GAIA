@@ -1,0 +1,17 @@
+{
+  "seed": 2026,
+  "octaves": 4,
+  "gain": 0.4,
+  "lacunarite": 2.0,
+  "echelle": 250.0,
+  "hauteur": 40.0,
+  "exposant": 0.8,
+  "taille": 1009,
+  "fichier": "plaine_s2026_1009.png",
+  "unreal": {
+    "echelle_x": 100.0,
+    "echelle_y": 100.0,
+    "echelle_z": 7.8125,
+    "cote_m": 1008.0
+  }
+}

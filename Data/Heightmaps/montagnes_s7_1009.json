@@ -1,0 +1,17 @@
+{
+  "seed": 7,
+  "octaves": 8,
+  "gain": 0.58,
+  "lacunarite": 2.1,
+  "echelle": 600.0,
+  "hauteur": 300.0,
+  "exposant": 1.6,
+  "taille": 1009,
+  "fichier": "montagnes_s7_1009.png",
+  "unreal": {
+    "echelle_x": 100.0,
+    "echelle_y": 100.0,
+    "echelle_z": 58.5938,
+    "cote_m": 1008.0
+  }
+}

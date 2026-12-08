@@ -1,0 +1,30 @@
+# --- Unreal : dossiers regeneres automatiquement (ne jamais versionner) ---
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# --- IDE ---
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.code-workspace
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Sorties temporaires du generateur (les heightmaps retenues vont dans Data/) ---
+Tools/heightmap/heightmaps/
+
+# --- Systeme ---
+Thumbs.db
+.DS_Store

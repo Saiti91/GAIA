@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "octaves": 6,
+  "gain": 0.5,
+  "lacunarite": 2.0,
+  "echelle": 400.0,
+  "hauteur": 120.0,
+  "exposant": 1.0,
+  "taille": 1009,
+  "fichier": "collines_s42_1009.png",
+  "unreal": {
+    "echelle_x": 100.0,
+    "echelle_y": 100.0,
+    "echelle_z": 23.4375,
+    "cote_m": 1008.0
+  }
+}
