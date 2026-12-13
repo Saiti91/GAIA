@@ -50,3 +50,27 @@ Le `.json` produit à côté du `.png` contient tous les paramètres et l'échel
 | plaine | 2026 | 4 | 0,40 | 2,0 | 250 | 40 m | 0,8 | 7,8125 |
 
 Dépendance : `pip install numpy`.
+
+## Partie 2 – Arbres par L-system
+
+```
+cd Tools/lsystem
+python lsystem_arbres.py                 # SM_Chene, SM_Conifere, SM_Buisson (.glb) dans arbres/
+python lsystem_arbres.py --espece buisson --iterations 2 --chaine   # affiche la chaîne dérivée
+python placement_arbres.py ../../Data/Heightmaps/collines_s42_1009.png
+```
+
+- **L-system paramétrique** : modules à paramètres `A(l, w)` (longueur, rayon), règles = fonctions des paramètres, angles légèrement aléatoires tirés de la seed.
+- **Tortue 3D** : repère H/L/U ; `F` avance, `+ -` lacet, `& ^` tangage, `/ \` roulis, `[ ]` pile. L'angle vient du paramètre du module.
+- **Diamètre** : modèle du tuyau, r_parent^2,5 = Σ r_enfant^2,5.
+- **Tropisme** : les branches du conifère sont tirées vers le bas (gravité).
+
+| Espèce | Seed | Itérations | Hauteur | Règle principale |
+|---|---|---|---|---|
+| Chêne | 1 | 6 | ≈ 15 m | A → F [&A] [&A] [&A] (3 enfants, roulis 137,5°) |
+| Conifère | 2 | 12 | ≈ 15 m | T → F [&B]×5 T (verticilles, croissance par le haut) |
+| Buisson | 3 | 5 | ≈ 2 m | S → [&A]×5 ; A → F [+A] [−A] |
+
+**Placement** (`placement_arbres.py`) : la heightmap de la partie 1 décide où poussent les plantes. Pas d'arbre si pente > 0,25 (roche) ni au-dessus de la limite des arbres ; chêne en bas, conifère au-dessus de 45–75 m, buisson surtout sur les pentes ; clairières par un 2e fBm. Sortie : `<heightmap>_arbres.csv` (DataTable Unreal, coordonnées en cm relatives au Landscape) + aperçu PNG.
+
+Ces deux scripts n'utilisent que `numpy`.
